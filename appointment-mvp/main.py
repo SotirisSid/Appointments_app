@@ -6,6 +6,7 @@ from models import Base, Appointment as AppointmentModel
 from fastapi.middleware.cors import CORSMiddleware
 import os
 from dotenv import load_dotenv
+from fastapi import Path
 
 #load environment variables from .env file
 load_dotenv()
@@ -60,5 +61,32 @@ def get_appointments():
     try:
         appointments = db.query(AppointmentModel).all()
         return appointments
+    finally:
+        db.close()
+
+@app.delete("/appointments/{appointment_id}")
+def delete_appointment(appointment_id: int):
+    db = SessionLocal()
+    try:
+        appointment = db.query(AppointmentModel).filter(AppointmentModel.id == appointment_id).first()
+        if not appointment:
+            raise HTTPException(status_code=404, detail="Appointment not found")
+        db.delete(appointment)
+        db.commit()
+        return {"message": "Appointment deleted!"}
+    finally:
+        db.close()
+@app.put("/appointments/{appointment_id}")
+def update_appointment(appointment_id: int, updated: Appointment):
+    db = SessionLocal()
+    try:
+        appointment = db.query(AppointmentModel).filter(AppointmentModel.id == appointment_id).first()
+        if not appointment:
+            raise HTTPException(status_code=404, detail="Appointment not found")
+        for key, value in updated.dict().items():
+            setattr(appointment, key, value)
+        db.commit()
+        db.refresh(appointment)
+        return {"message": "Appointment updated!", "appointment": updated}
     finally:
         db.close()

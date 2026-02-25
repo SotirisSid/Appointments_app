@@ -1,0 +1,5 @@
+# activate venv
+.\venv\Scripts\Activate.ps1
+
+# run server safely
+python -m uvicorn main:app --reload

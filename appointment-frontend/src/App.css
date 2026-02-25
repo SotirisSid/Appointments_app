@@ -46,4 +46,33 @@ li {
   margin: 5px 0;
   padding: 8px;
   border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+li .buttons button {
+  margin-left: 5px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #d32f2f;
+}
+
+.update-btn {
+  background-color: #2196F3;
+  color: white;
+}
+
+.update-btn:hover {
+  background-color: #1976D2;
 }
