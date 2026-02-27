@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
+import Calendar from "./components/Calendar";
 
 function App() {
   const [appointments, setAppointments] = useState([]);
@@ -105,8 +106,14 @@ function App() {
           </li>
         ))}
       </ul>
+       <section className="calendar-section">
+      <h2>Calendar Component</h2>
+      <Calendar />
+    </section>
     </div>
+   
   );
+
 }
 
 export default App;

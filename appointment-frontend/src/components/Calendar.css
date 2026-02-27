@@ -1,0 +1,273 @@
+/* Calendar container */
+.calendar-container {
+  display: flex;
+  max-width: 800px;
+  margin: 20px auto;
+  font-family: Arial, sans-serif;
+  gap: 20px;
+}
+
+/* Left side: Calendar */
+.calendar-left {
+  
+  flex: 2; /* 3/4 width */
+  min-width: 0;
+}
+
+/* Month navigation */
+.month-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.month-navigation button {
+  caret-color: transparent;
+  padding: 5px 10px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.month-navigation button:hover {
+  background-color: #eee;
+}
+
+.month-navigation h3 {
+  margin: 0 10px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* Days grid using CSS Grid */
+.days-grid {
+  
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 columns for weekdays and days */
+  gap: 5px;
+}
+
+/* Weekday labels */
+.weekday {
+  text-align: center;
+  font-weight: bold;
+  color: #555;
+  padding: 5px 0;
+}
+
+/* Day styling */
+.day {
+  caret-color: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  background-color: white;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  height: 50px;
+  transition: all 0.2s ease;
+}
+
+.day:hover {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.day.selected {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.day.today {
+  border: 2px solid #ff9800;
+  background-color: #fff3e0;
+}
+
+.day.empty {
+  background-color: transparent;
+  border: none;
+  cursor: default;
+}
+
+/* Appointment dots */
+.dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Sidebar */
+.calendar-sidebar {
+    flex: 2; /* slightly wider than before */
+  min-width: 200px; /* minimum readable width */
+  border-left: 1px solid #ddd;
+  padding: 15px;
+  background-color: #f1f1f1;
+  overflow-y: auto;
+
+  /* Slide effect */
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.calendar-sidebar.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.calendar-sidebar.inactive {
+  /* Keep space reserved but show subtle inactive */
+  opacity: 0.3;
+}
+
+.calendar-sidebar h3 {
+  margin-top: 0;
+}
+
+.appointment {
+  padding: 8px;
+  margin-bottom: 5px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.dots {
+  display: flex;          /* keep them in a row */
+  justify-content: center; /* center dots under the number */
+  gap: 3px;               /* space between dots */
+  margin-top: 4px;        /* space from the day number */
+  min-height: 6px;        /* ensures the container is not collapsed */
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;  /* ensure circle is visible */
+}
+/* Sidebar */
+.calendar-sidebar {
+  flex: 1; /* 1/4 width */
+  min-width: 0;
+  border-left: 1px solid #ddd;
+  padding: 20px;
+  background-color: #f9f9f9;
+  overflow-y: auto;
+
+  /* Slide effect */
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  border-radius: 0 10px 10px 0;
+}
+
+.calendar-sidebar.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.calendar-sidebar.inactive {
+  opacity: 0.3;
+}
+
+.calendar-sidebar h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Appointment cards */
+.appointment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+  min-width: 0; /* allows flex children to shrink */
+}
+
+.appointment:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Editable input inside appointment */
+.appointment input {
+  flex: 1;             /* fill available space */
+  min-width: 0;         /* important for shrinking */
+  padding: 5px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin-right: 10px;
+}
+
+/* Delete button */
+.appointment button {
+  flex-shrink: 0;       /* prevent shrinking */
+  padding: 5px 10px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.appointment button:hover {
+  background-color: #c82333;
+}
+
+/* Add new appointment form */
+.add-appointment {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  align-items: center;  /* vertically align input + button */
+}
+
+.add-appointment input {
+  flex: 1;               /* take all remaining space */
+  min-width: 0;          /* important for flex shrinking */
+  padding: 10px 12px;    /* bigger padding for readability */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;       /* larger text */
+}
+
+.add-appointment button {
+  flex-shrink: 0;        /* don't shrink button */
+  padding: 10px 16px;    /* bigger click target */
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.add-appointment button:hover {
+  background-color: #0069d9;
+}
